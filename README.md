@@ -320,7 +320,7 @@ console.log(exeHistory);
 </details>
 <br>
 
-> ⭐ **Enjoying** `fn-monitor`? Show your support **by** starring the [repository](https://github.com/The-BigMan-tech/fn-monitor) on GitHub! It helps the project grow and keeps the updates coming.
+> ⭐ **Enjoying** `fn-monitor`? Show your support **by** starring the [repository](https://github.com/The-BigMan-tech/fn-monitor) on GitHub.
 
 ### Capturing Values and Embedding Functions
 
