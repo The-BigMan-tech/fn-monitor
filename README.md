@@ -809,22 +809,23 @@ The types of the values returned from `visit.localExeStack()` and `visit.callSta
 
 These are the critical constraints to understand before using `fn-monitor`:
 
-1. **Setup Cost:** The `monitor()` function incurs overhead from AST parsing and interpreter instantiation. If you need to monitor a function across multiple calls, call `monitor()` **once** outside the loop and invoke the returned function inside it.
+1. **ECMAScript Spec Compliance:** The underlying interpreter is not 100% spec compliant with the ECMAScript version it supports.
+   
+2. **Setup Cost:** The `monitor()` function incurs overhead from AST parsing and interpreter instantiation. If you need to monitor a function across multiple calls, call `monitor()` **once** outside the loop and invoke the returned function inside it.
    
    > 💡 **Optimization:** The package automatically caches the parsed AST based 
-   > on the generated source code, reusing it for identical functions to minimize 
+   > on the generated source code and reuses it for identical functions to minimize 
    > redundant parsing.
 
-2. **Execution Cost:** Because fn-monitor interprets your function step-by-step, each monitored call incurs overhead compared to native execution. Do not use the package inside high-throughput loops, real-time request handlers, or any code path where microsecond-level latency matters.
+3. **Execution Cost:** Because fn-monitor interprets your function step-by-step, each monitored call incurs overhead compared to native execution. Do not use the package inside high-throughput loops, real-time request handlers, or any code path where microsecond-level latency matters.
 
    > 💡 **Ideal Use Cases:** The package is best suited for scenarios where the performance overhead is negligible compared to the value of the control it provides, or for functions that are already expected to be slow (e.g., 100ms+) and run infrequently.
 
-3. **Debugging & Stack Traces:** Errors thrown inside monitored functions will not map directly to their original source locations in your editor. You may need to temporarily switch to your original function to fix any of its issues. The switching cost is minimal because you can simply change the name 
-at the call site or where you refer to it in your code.
+4. **Debugging & Stack Traces:** Errors thrown inside monitored functions will not map directly to their original source locations in your editor. You may need to temporarily switch to your original function to fix any of its issues. The switching cost is minimal because you can simply change the name at the call site or where you refer to it in your code.
    
    > 💡 **Note:** The `inspector` hook itself runs in the native JS runtime and will display a standard stack trace if it throws anything.
    
-4. **Not a Secure Sandbox:** Although monitored functions are lexically isolated from the host, the package is not designed to act as a strict, secure sandbox out-of-the-box. You can simulate strict execution boundaries via the `inspector` and `onStep` hooks, but do not rely on the package to sandbox untrusted code against malicious actors.
+5. **Not a Secure Sandbox:** Although monitored functions are lexically isolated from the host, the package is not designed to act as a strict, secure sandbox out-of-the-box. You can simulate strict execution boundaries via the `inspector` and `onStep` hooks, but do not rely on the package to sandbox untrusted code against malicious actors.
 
 ---
 
