@@ -1,4 +1,45 @@
 
+## v1.10.1...v1.10.2
+
+[compare changes](https://github.com/The-BigMan-tech/fn-monitor/compare/v1.10.1...v1.10.2)
+
+### 📖 Documentation
+
+- Update changelog for v1.10.1 ([cadd218](https://github.com/The-BigMan-tech/fn-monitor/commit/cadd218))
+- Add a new article ([0372c8a](https://github.com/The-BigMan-tech/fn-monitor/commit/0372c8a))
+- **article:** Polish the latest article ([128d8f6](https://github.com/The-BigMan-tech/fn-monitor/commit/128d8f6))
+- **overwrite:** Improve the jsdoc ([83be624](https://github.com/The-BigMan-tech/fn-monitor/commit/83be624))
+- **readme:** Improve the overwrite section ([8a0f160](https://github.com/The-BigMan-tech/fn-monitor/commit/8a0f160))
+- **overwrite-article:** Improve a block ([7f57442](https://github.com/The-BigMan-tech/fn-monitor/commit/7f57442))
+- **overwrite-article:** Include the cover image ([f34dc5f](https://github.com/The-BigMan-tech/fn-monitor/commit/f34dc5f))
+- **readme:** Update the overwrite section ([f860c56](https://github.com/The-BigMan-tech/fn-monitor/commit/f860c56))
+- **example:** Update a function name ([ba58dcb](https://github.com/The-BigMan-tech/fn-monitor/commit/ba58dcb))
+- **retry-logic-article:** Update the links section ([d9211db](https://github.com/The-BigMan-tech/fn-monitor/commit/d9211db))
+- **readme:** Tweak a line ([243ceab](https://github.com/The-BigMan-tech/fn-monitor/commit/243ceab))
+- **readme:** Document a limitation ([a457397](https://github.com/The-BigMan-tech/fn-monitor/commit/a457397))
+- **readme:** Update the mechanics block ([8630461](https://github.com/The-BigMan-tech/fn-monitor/commit/8630461))
+- **contributing:** Document on syncing changes with sval ([0fad77a](https://github.com/The-BigMan-tech/fn-monitor/commit/0fad77a))
+- **contributing:** Reposition a section ([afaf3ba](https://github.com/The-BigMan-tech/fn-monitor/commit/afaf3ba))
+
+### 🛠️ Build
+
+- Restore script to generate normal evaluator files ([2781842](https://github.com/The-BigMan-tech/fn-monitor/commit/2781842))
+- Skip overwriting index.ts when generating the normal evaluator ([3ec4ffd](https://github.com/The-BigMan-tech/fn-monitor/commit/3ec4ffd))
+- Include scripts in tsconfig while limiting type generation to src ([7f37681](https://github.com/The-BigMan-tech/fn-monitor/commit/7f37681))
+- Place all the logic needed by the normal-evaluator-generator in the same file ([94a5635](https://github.com/The-BigMan-tech/fn-monitor/commit/94a5635))
+
+### 🧹 Chore
+
+- Make a dummy commit to test something in git ([8d4f77c](https://github.com/The-BigMan-tech/fn-monitor/commit/8d4f77c))
+- **interpreter:** Sync with upstream sval and preserve custom modifications ([d8806f8](https://github.com/The-BigMan-tech/fn-monitor/commit/d8806f8))
+- Remove a dependency that has no longer been in use since v1.0.0 ([f62620d](https://github.com/The-BigMan-tech/fn-monitor/commit/f62620d))
+- Update the gitignore file ([35b8528](https://github.com/The-BigMan-tech/fn-monitor/commit/35b8528))
+- **release:** Bump version to 1.10.2 ([2e8e1fa](https://github.com/The-BigMan-tech/fn-monitor/commit/2e8e1fa))
+
+### ❤️ Contributors
+
+- The-BigMan-tech ([@The-BigMan-tech](https://github.com/The-BigMan-tech))
+
 ## v1.10.0...v1.10.1
 
 [compare changes](https://github.com/The-BigMan-tech/fn-monitor/compare/v1.10.0...v1.10.1)
