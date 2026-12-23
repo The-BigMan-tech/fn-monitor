@@ -1,8 +1,8 @@
 import { defineConfig } from 'vitest/config'
-import dts from 'unplugin-dts/vite'
 import { builtinModules } from 'node:module'
-
 import { readFileSync } from 'node:fs';
+import dts from 'unplugin-dts/vite'
+
 const pkg = JSON.parse(readFileSync('./package.json', 'utf-8'));
 
 export default defineConfig({
@@ -37,7 +37,11 @@ export default defineConfig({
         },
     },
     plugins: [
-        dts(),
+        dts({
+            outDirs:"dist/types",
+            entryRoot: 'src',
+            include: ['src/**/*'],
+        }),
     ],
     test: {
         include: ['tests/**/*.{test,spec}.ts'],
