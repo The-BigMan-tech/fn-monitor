@@ -15,8 +15,11 @@ type Plugin = keyof typeof plugins
 const files = fs.readdirSync(path.resolve(__dirname, '../src/evaluate'))
 
 for (const name of files) {
-    let code = fs.readFileSync(path.resolve(__dirname, '../src/evaluate', name), 'utf-8')
+    if (name === "index.ts") { // skip this file intentionally because the current normal evaluator has its custom changes centred in this file
+        continue;
+    }
 
+    let code = fs.readFileSync(path.resolve(__dirname, '../src/evaluate', name), 'utf-8')
     code = code.replace(/function\*/g, 'function')
         .replace(/:\sIterableIterator<any>/g, ': any')
         .replace(/yield\*\s/g, '')
