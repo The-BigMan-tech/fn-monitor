@@ -93,7 +93,7 @@ export default function* evaluate(
     //only run the code below after checking if it should use the modified evaluator to prevent creating unnecessary objects
     
     const interpreter = scope.interpreter! as SvalPlus<Generator> ;
-    const parentReusables = copyReusables(interpreter,'compulsory');//unlike the normalized evaluator,this one must be compulsory because making it optional failed a test concerning the handling of multiple async contexts
+    const parentReusables = copyReusables(interpreter,'compulsory');//unlike the normal evaluator,this one must be compulsory because making it optional failed a test concerning the handling of multiple async contexts
 
     try {
         evalStackHandler.start(interpreter);

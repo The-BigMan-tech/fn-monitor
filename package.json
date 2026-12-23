@@ -54,6 +54,7 @@
         "prepublishOnly": "npm run test && npm run build",
         "publish:public": "npm publish --registry=https://registry.npmjs.org/ --access public",
         "write-changelog": "tsx ./scripts/write-changelog.ts",
+        "gen-normal-evaluator":"tsx ./scripts/generate-normal-evaluator.ts",
         "lint:fix": "eslint . --fix"
     },
     "dependencies": {

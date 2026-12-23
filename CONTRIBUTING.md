@@ -74,7 +74,7 @@ risky rewrite of the core evaluator. Do not remove `acorn`.
 
 The interpreter extends `sval` with two evaluator implementations:
 
-1. **Normalized** (`evaluate_n` folder): Evaluates nodes synchronously.
+1. **Normal** (`evaluate_n` folder): Evaluates nodes synchronously.
 2. **Generator** (`evaluate` folder): Evaluates nodes via generator delegation, 
    enabling support for lazy nodes like `AwaitExpression` and `YieldExpression`.
 
@@ -104,9 +104,9 @@ Each modification test is prefixed to indicate which evaluator it targets:
 
 | Prefix | Target | Counterpart Required |
 |---|---|---|
-| `[Sync]` | Normalized evaluator | Yes (`[Async]` counterpart) |
+| `[Sync]` | Normal evaluator | Yes (`[Async]` counterpart) |
 | `[Async]` | Generator evaluator | Yes (`[Sync]` counterpart) |
-| `[Sync-only]` | Normalized evaluator only | No |
+| `[Sync-only]` | Normal evaluator only | No |
 | `[Async-only]` | Generator evaluator only | No |
 | `[Wrap]` | Wrapping/parsing step (not runtime) | N/A |
 
@@ -116,7 +116,7 @@ Each modification test is prefixed to indicate which evaluator it targets:
 
 Because each evaluator has its own copy of the node handlers, tests must be 
 explicitly written to cover both evaluators independently. Coverage is currently 
-**heavily skewed toward the normalized evaluator**. The generator evaluator has 
+**heavily skewed toward the normal evaluator**. The generator evaluator has 
 incomplete coverage, meaning a change to the generator path can pass the entire 
 test suite while silently breaking it.
 
@@ -170,7 +170,7 @@ When a new ECMAScript version is finalized:
 - Contributors must verify that `sval`'s evaluator supports the new node types.
   
 - If a new feature is parsed but cannot be evaluated by the interpreter, it must be patched  
-  in **both** the normalized (`evaluate_n`) and generator (`evaluate`) folders (as outlined 
+  in **both** the normal (`evaluate_n`) and generator (`evaluate`) folders (as outlined 
   in the "Test Coverage and Evaluator Architecture" section above) before the 
   target ES version can be officially bumped.
 

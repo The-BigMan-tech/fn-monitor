@@ -132,7 +132,7 @@ describe('Fundamental Runtime Behaviour',()=>{
         expect(monitoredFn(a,b,c)).toBe(expectedResult)
     })
 
-    it('[Sync-only] should ensure that the normalized evaluator can properly handle a generator function as the inspector',()=>{
+    it('[Sync-only] should ensure that the normal evaluator can properly handle a generator function as the inspector',()=>{
         function add(a: number, b: number) {
             const result = a + b;
             return result;
@@ -149,7 +149,7 @@ describe('Fundamental Runtime Behaviour',()=>{
                 hitReturnNode = false;
             },
             inspector:function* (visit):InspectorGenerator {
-                const result:any = yield visit.execute();//since our monitored function is synchronous,it will be handled by our normalized evaluator
+                const result:any = yield visit.execute();//since our monitored function is synchronous,it will be handled by our normal evaluator
                 visit.is('ReturnStatement',()=>{
                     sum = result.RES;
                     hitReturnNode = true;
