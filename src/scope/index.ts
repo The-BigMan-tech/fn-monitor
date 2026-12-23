@@ -34,16 +34,22 @@ export default class Scope {
      */
     private withContext: object = create(null)
 
-    public interpreter:SvalPlus | undefined;
+    public interpreter: SvalPlus | undefined;
 
     /**The lexical depth of the scope */
-    public depth:number;
+    public depth: number;
 
-    public userRoot:{
+    public userRoot: {
         /**The lexical depth of where the user's function that resides in the internal generated code starts */
-        depth:number | null
+        depth: number | null
     } = Object.create(null);
-    
+
+    /**
+     * Name of the simple catch parameter bound in this scope (catch clause scope only)
+     * @private
+     */
+    private catchParam?: string;
+
     /**
      * Create a simulated scope
      * @param parent the parent scope along the scope chain (default: null)
@@ -127,6 +133,13 @@ export default class Scope {
 
         // Find the closest function scope
         while (scope.parent && !scope.isolated) {
+            if (scope.catchParam === name) {
+                // Annex B.3.4: `var e = ...` inside `catch (e)` assigns to the catch parameter
+                if (value !== NOINIT) {
+                    scope.context[name].set(value)
+                }
+                return
+            }
             scope = scope.parent
         }
 
@@ -150,6 +163,16 @@ export default class Scope {
                 define(win, name, { value, writable: true, enumerable: true })
             }
         }
+    }
+
+    /**
+     * Declare a simple catch clause parameter in the catch block scope
+     * @param name parameter identifier name
+     * @param value caught value
+     */
+    catch(name: string, value: any) {
+        this.context[name] = new Var('let', value)
+        this.catchParam = name
     }
 
     /**

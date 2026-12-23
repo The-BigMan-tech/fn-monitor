@@ -15,7 +15,7 @@ type Plugin = keyof typeof plugins
 const files = fs.readdirSync(path.resolve(__dirname, '../src/evaluate'))
 
 for (const name of files) {
-    if (name === "index.ts") { // skip this file intentionally because the current normal evaluator has its custom changes centred in this file
+    if (name === "index.ts") { // skip this file intentionally because the current normal evaluator has its main custom changes in this file
         continue;
     }
 
