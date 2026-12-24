@@ -209,7 +209,7 @@ export class SvalPlus extends Sval implements SvalPlusContract {
      * Accepting either SvalOptions, SvalPlusArgs or nothing allows this class to be instantiated either 
      * with the extensions or exactly like Sval.
      * 
-     * Constructing it with SvalOptions puts it in backward-compatible mode and is utilized in the core tests.
+     * Constructing it with SvalOptions puts it in sval mode and is utilized in the core tests.
      * Any code utilizing the SvalPlus extensions is required to always pass true to 'useExtensions'
     */
     constructor(args?:SvalPlusArgs | SvalOptions) {
