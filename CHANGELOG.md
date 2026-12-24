@@ -1,4 +1,24 @@
 
+## v1.10.2...v1.10.3
+
+[compare changes](https://github.com/The-BigMan-tech/fn-monitor/compare/v1.10.2...v1.10.3)
+
+### 📖 Documentation
+
+- Update changelog for v1.10.2 ([7b911f9](https://github.com/The-BigMan-tech/fn-monitor/commit/7b911f9))
+- **readme:** Update a badge ([1d14a36](https://github.com/The-BigMan-tech/fn-monitor/commit/1d14a36))
+- Refine CONTRIBUTING.md ([13bc6ce](https://github.com/The-BigMan-tech/fn-monitor/commit/13bc6ce))
+- **contributing:** Update a link ([454d3ad](https://github.com/The-BigMan-tech/fn-monitor/commit/454d3ad))
+
+### 🧹 Chore
+
+- **deps:** update dependencies to latest minor and patch versions [b81b094](https://github.com/The-BigMan-tech/fn-monitor/commit/b81b094)
+- **release:** Bump version to v1.10.3 ([58b2ee0](https://github.com/The-BigMan-tech/fn-monitor/commit/58b2ee0))
+
+### ❤️ Contributors
+
+- The-BigMan-tech ([@The-BigMan-tech](https://github.com/The-BigMan-tech))
+
 ## v1.10.1...v1.10.2
 
 [compare changes](https://github.com/The-BigMan-tech/fn-monitor/compare/v1.10.1...v1.10.2)
