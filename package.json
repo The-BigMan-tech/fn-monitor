@@ -58,14 +58,14 @@
         "lint:fix": "eslint . --fix"
     },
     "dependencies": {
-        "@types/estree": "^1.0.8",
-        "acorn": "^8.14.0",
-        "ansis": "^4.3.1",
+        "@types/estree": "^1.0.11",
+        "acorn": "^8.19.2",
+        "ansis": "^4.6.0",
         "ast-types": "^0.16.3",
         "astring": "^1.9.0",
-        "js-sha256": "^1.0.0",
-        "lru-cache": "^11.3.5",
-        "meriyah": "^7.3.2",
+        "js-sha256": "^1.1.0",
+        "lru-cache": "^11.6.6",
+        "meriyah": "^7.4.7",
         "zimmerframe": "^1.1.5"
     },
     "devDependencies": {
